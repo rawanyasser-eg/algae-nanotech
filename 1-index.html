@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Algae in Nanotechnology and Quantum Physics</title>
+<style>
+:root{--z:.62;--px:0;--py:0;--ink:#dcefff;--dim:#7fa2bd;--cyan:#5fe3d0;--gold:#ffd479;--line:rgba(127,162,189,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#04121f;color:var(--ink);
+  font-family:"DejaVu Serif",Georgia,serif;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;overflow:hidden;
+  background:radial-gradient(120% 90% at 30% 18%,#082436 0%,#04121f 55%,#010a12 100%)}
+#world{position:absolute;left:calc(50% - 215px);top:50%;width:0;height:0;
+  transform:translate(calc(var(--px)*1px),calc(var(--py)*1px)) scale(var(--z));
+  transition:transform 1s cubic-bezier(.22,.7,.2,1)}
+.w{position:absolute;transform:translate(-50%,-50%);transition:opacity .55s ease}
+.off{opacity:0;pointer-events:none}
+/* pond + filament */
+#pond{width:1500px;height:1000px;border-radius:50%;
+  background:radial-gradient(closest-side,#0b3a44,#08222e 70%,transparent 100%);
+  box-shadow:0 0 220px rgba(95,227,208,.10) inset}
+#pond i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(95,227,208,.13)}
+#pond i:nth-child(1){inset:8%}#pond i:nth-child(2){inset:20%}#pond i:nth-child(3){inset:33%}
+#filament{width:880px;height:64px;border-radius:32px;
+  background:repeating-linear-gradient(96deg,#1c6f5e 0 10px,#0f4a41 10px 20px);
+  box-shadow:0 0 60px rgba(95,227,208,.22)}
+#beam{width:1400px;height:2px;background:linear-gradient(90deg,transparent,#ff5d47 16%,#ffd479 50%,#ff5d47 86%,transparent);
+  filter:drop-shadow(0 0 10px rgba(255,93,71,.6))}
+#source{width:96px;height:44px;border-radius:4px;background:#0d1b26;border:1px solid #2f5468;
+  box-shadow:0 0 30px rgba(255,93,71,.18)}
+#source b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:3px;
+  background:#ff5d47;border-radius:2px}
+#detector{width:48px;height:520px;border:1px solid rgba(127,162,189,.4);background:rgba(4,18,31,.9)}
+#detector i{position:absolute;left:9px;width:28px;background:#cfe9ff;display:block}
+/* island II */
+#sun{width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,#fff6d0,#ffd479 45%,rgba(255,212,121,0) 70%)}
+#film{width:460px;height:120px;border-radius:8px;transform:translate(-50%,-50%) rotate(-4deg);
+  background:linear-gradient(90deg,rgba(74,160,90,.5),rgba(150,220,120,.42),rgba(74,160,90,.5));
+  box-shadow:0 0 70px rgba(120,220,130,.3)}
+#cell{width:420px;height:260px;border-radius:5px;border:1px solid #2b4a63;
+  background:repeating-linear-gradient(0deg,#0b2233 0 26px,#0e2b40 26px 30px),
+             repeating-linear-gradient(90deg,#0b2233 0 26px,#0e2b40 26px 30px)}
+/* world labels */
+.wlbl{position:absolute;white-space:nowrap;color:var(--dim);
+  font-size:calc(11px / var(--z));letter-spacing:.16em;text-transform:uppercase;
+  font-family:"DejaVu Sans",sans-serif;transition:opacity .5s ease}
+.wlbl b{color:var(--cyan);font-weight:400;margin-right:6px}
+/* chrome */
+#panel{position:fixed;right:0;top:0;bottom:0;width:430px;padding:58px 44px 92px;
+  background:linear-gradient(180deg,rgba(4,18,31,.92),rgba(2,10,18,.98));
+  border-left:1px solid rgba(95,227,208,.16);overflow-y:auto;scrollbar-width:none}
+#panel::-webkit-scrollbar{display:none}
+.eyebrow{font:10px/1.4 "DejaVu Sans Mono",monospace;letter-spacing:.24em;color:var(--cyan);text-transform:uppercase}
+h1{font-size:30px;line-height:1.18;margin:16px 0 14px;font-weight:400}
+#panel.title h1{font-size:40px;line-height:1.12;margin:22px 0 20px}
+.lede{color:#a9c4d6;font-size:14px;line-height:1.62;margin:0 0 22px}
+.specs{margin:24px 0 0}
+.row{display:flex;gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+.row .k{flex:0 0 40%;font:9.5px/1.5 "DejaVu Sans Mono",monospace;letter-spacing:.1em;
+  color:#5d809b;text-transform:uppercase;padding-top:2px}
+.row .v{flex:1;font-size:13px;line-height:1.45;color:#d3e7f4}
+.note{font:10.5px/1.7 "DejaVu Sans Mono",monospace;color:#5d809b;border-top:1px solid var(--line);
+  padding-top:16px;margin-top:24px}
+.statement{font-size:19px;line-height:1.5;color:var(--gold);margin-top:26px}
+.team{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.team .byline{font:11px/1 "DejaVu Sans Mono",monospace;letter-spacing:.18em;color:#9dc4d6;text-transform:uppercase;width:100%;margin-bottom:6px}
+.slot{font:10px/1 "DejaVu Sans Mono",monospace;letter-spacing:.1em;color:#6f93ab;
+  border:1px dashed rgba(127,162,189,.45);border-radius:3px;padding:8px 10px}
+#foot{position:fixed;right:44px;bottom:22px;font:9px/1 "DejaVu Sans Mono",monospace;
+  color:#3f5c72;letter-spacing:.2em;text-transform:uppercase}
+#count{position:fixed;left:70px;bottom:26px;font:10px/1 "DejaVu Sans Mono",monospace;color:#4c6d86;letter-spacing:.18em}
+#parts{position:fixed;left:70px;bottom:52px;display:flex;gap:8px}
+#parts b{font:9.5px/1 "DejaVu Sans",sans-serif;letter-spacing:.16em;padding:9px 12px;border-radius:2px;
+  border:1px solid rgba(127,162,189,.3);color:#7fa2bd;font-weight:400;text-transform:uppercase;cursor:pointer}
+#parts b.on{border-color:var(--gold);color:var(--gold)}
+#hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+  font:9px/1 "DejaVu Sans Mono",monospace;letter-spacing:.2em;color:#3c5a72;text-transform:uppercase}
+#veil{position:fixed;inset:0;background:rgba(2,10,18,.7);opacity:0;transition:opacity .6s ease;pointer-events:none}
+#veil.on{opacity:1}
+#progress{position:fixed;left:0;bottom:0;height:2px;background:var(--cyan);opacity:.55;
+  width:calc(var(--p) * 100%);transition:width .6s ease}
+</style></head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div class="w" id="pond"><i></i><i></i><i></i></div>
+    <div class="w" id="filament"></div>
+    <div class="w" id="beam" style="left:0;top:0"></div>
+    <div class="w" id="source" style="left:-660px;top:0"><b></b></div>
+    <div class="w" id="detector" style="left:700px;top:0">
+      <i style="top:40px;height:26px;opacity:.9"></i>
+      <i style="top:112px;height:44px;opacity:.7"></i>
+      <i style="top:190px;height:70px;opacity:.55"></i>
+      <i style="top:276px;height:84px;opacity:.45"></i>
+      <i style="top:376px;height:70px;opacity:.55"></i>
+      <i style="top:452px;height:44px;opacity:.7"></i>
+    </div>
+    <div class="w" id="pathdim" style="left:20px;top:215px">
+      <svg width="1360" height="60" viewBox="-680 0 1360 60">
+        <line x1="-680" y1="30" x2="680" y2="30" stroke="#5d809b" stroke-width="1" stroke-dasharray="5 7"/>
+        <line x1="-680" y1="18" x2="-680" y2="42" stroke="#5d809b"/>
+        <line x1="680" y1="18" x2="680" y2="42" stroke="#5d809b"/>
+        <text x="0" y="20" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="15"
+              fill="#7fa2bd" letter-spacing="3">0.57 m</text>
+      </svg>
+    </div>
+    <div class="w" id="diatom">
+      <svg width="230" height="230" viewBox="0 0 230 230">
+        <defs>
+          <pattern id="pores" width="19" height="17" patternUnits="userSpaceOnUse">
+            <circle cx="5" cy="4.5" r="4.4" fill="#06161c"/>
+            <circle cx="14.5" cy="13" r="4.4" fill="#06161c"/>
+          </pattern>
+          <radialGradient id="g1"><stop offset="0" stop-color="#8ef0d8"/><stop offset="1" stop-color="#2b6f6b"/></radialGradient>
+        </defs>
+        <circle cx="115" cy="115" r="112" fill="url(#g1)"/>
+        <circle cx="115" cy="115" r="112" fill="url(#pores)" opacity=".7"/>
+        <circle cx="115" cy="115" r="112" fill="none" stroke="#b6f6e6" stroke-width="2"/>
+        <circle cx="115" cy="115" r="74" fill="none" stroke="#b6f6e6" stroke-width="1" opacity=".4"/>
+      </svg>
+    </div>
+    <div class="w" id="fan" style="left:150px;top:0">
+      <svg width="150" height="300" viewBox="0 0 150 300">
+        <g stroke="#ff5d47" stroke-width="1.2" opacity=".6">
+          <line x1="0" y1="150" x2="140" y2="30"/><line x1="0" y1="150" x2="140" y2="90"/>
+          <line x1="0" y1="150" x2="140" y2="150"/><line x1="0" y1="150" x2="140" y2="210"/>
+          <line x1="0" y1="150" x2="140" y2="270"/>
+        </g>
+        <g fill="#ffd479">
+          <circle cx="140" cy="30" r="2.6"/><circle cx="140" cy="90" r="2.6"/>
+          <circle cx="140" cy="150" r="3.4"/><circle cx="140" cy="210" r="2.6"/>
+          <circle cx="140" cy="270" r="2.6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="w" id="callouts" style="left:480px;top:0">
+      <svg width="700" height="460" viewBox="0 0 700 460">
+        <rect x="1" y="1" width="698" height="458" rx="6" fill="rgba(4,18,31,.94)" stroke="rgba(95,227,208,.28)"/>
+        <text x="34" y="42" font-family="DejaVu Sans Mono" font-size="12" fill="#5d809b" letter-spacing="4">PORE LATTICE</text>
+        <g fill="#0a2a33" stroke="#5fe3d0" stroke-width="1.4">
+          <rect x="120" y="120" width="122" height="122" rx="4"/>
+          <rect x="332" y="120" width="122" height="122" rx="4"/>
+          <rect x="544" y="120" width="122" height="122" rx="4"/>
+        </g>
+        <g stroke="#ffd479" stroke-width="1.2" fill="none">
+          <line x1="181" y1="86" x2="393" y2="86"/><line x1="181" y1="76" x2="181" y2="96"/><line x1="393" y1="76" x2="393" y2="96"/>
+          <line x1="120" y1="282" x2="242" y2="282"/><line x1="120" y1="272" x2="120" y2="292"/><line x1="242" y1="272" x2="242" y2="292"/>
+          <line x1="454" y1="282" x2="544" y2="282"/><line x1="454" y1="272" x2="454" y2="292"/><line x1="544" y1="272" x2="544" y2="292"/>
+        </g>
+        <g font-family="DejaVu Sans Mono" font-size="13" fill="#ffd479">
+          <text x="287" y="70" text-anchor="middle">205 nm spacing</text>
+          <text x="181" y="312" text-anchor="middle" font-size="11">122 nm pore</text>
+          <text x="499" y="312" text-anchor="middle" font-size="11">90 nm wall</text>
+        </g>
+        <text x="34" y="372" font-family="DejaVu Sans Mono" font-size="11" fill="#5d809b" letter-spacing="2">SILICA FRUSTULE · AMPHIPLEURA PELLUCIDA</text>
+        <text x="34" y="404" font-family="DejaVu Sans Mono" font-size="11" fill="#5d809b" letter-spacing="2">SUSPENDED OVER A 5 µm HOLE · 10⁻⁸ mbar</text>
+      </svg>
+    </div>
+    <div class="w" id="sun" style="left:780px;top:250px"></div>
+    <div class="w" id="cell" style="left:980px;top:430px"></div>
+    <div class="w" id="film" style="left:980px;top:330px"></div>
+    <div class="w" id="bands" style="left:980px;top:620px">
+      <svg width="470" height="70" viewBox="0 0 470 70">
+        <line x1="0" y1="40" x2="470" y2="40" stroke="#5d809b" stroke-width="1"/>
+        <rect x="0" y="14" width="305" height="20" fill="#2b6f6b"/>
+        <rect x="403" y="14" width="67" height="20" fill="none" stroke="#2b6f6b" stroke-dasharray="3 3"/>
+        <g font-family="DejaVu Sans Mono" font-size="11" fill="#7fa2bd">
+          <text x="0" y="64">250</text><text x="305" y="64" text-anchor="middle">530</text>
+          <text x="403" y="64" text-anchor="middle">620</text><text x="470" y="64" text-anchor="end">680 nm</text>
+          <text x="0" y="10" fill="#5fe3d0" letter-spacing="1">STRONG ABSORPTION</text>
+          <text x="470" y="10" fill="#5fe3d0" text-anchor="end">2nd BAND</text>
+        </g>
+      </svg>
+    </div>
+    <div class="w" id="thread" style="left:520px;top:200px">
+      <svg width="900" height="500" viewBox="0 0 900 500">
+        <path d="M20 300 C 220 360, 300 180, 470 120" stroke="#ffd479" stroke-width="1.4"
+              stroke-dasharray="7 9" fill="none" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="wlbl" id="lbl-src" style="left:-660px;top:95px">phthalocyanine source</div>
+    <div class="wlbl" id="lbl-det" style="left:650px;top:-300px">detector</div>
+    <div class="wlbl" id="lbl-pond" style="left:-640px;top:-370px"><b>01</b> pond water</div>
+    <div class="wlbl" id="lbl-dia" style="left:-95px;top:-190px"><b>03</b> diatom frustule</div>
+    <div class="wlbl" id="lbl-cell" style="left:640px;top:-230px"><b>05</b> dried film on a solar cell</div>
+  </div>
+</div>
+<div id="veil"></div>
+
+<section id="panel">
+  <div class="eyebrow" id="eb"></div>
+  <h1 id="t"></h1>
+  <div class="lede" id="lede"></div>
+  <div class="specs" id="specs"></div>
+  <div class="note" id="note"></div>
+  <div id="team"></div>
+</section>
+
+<div id="parts"><b data-go="2">Part I · diatom grating</b><b data-go="8">Part II · spirulina film</b></div>
+<div id="count"></div>
+<div id="hint">scroll · ← → to step</div>
+<div id="foot">Presented by Rawan Yasser</div>
+<div id="progress"></div>
+
+<script>
+const S = [
+ {z:.62, px:0, py:0, eb:'', t:'Algae in Nanotechnology and Quantum Physics',
+  lede:'Two experiments, thirteen years apart, in which the optical element was grown rather than fabricated.',
+  specs:[], note:'Scroll or press → to begin.', title:true,
+  show:['pond','filament','diatom','beam','lbl-dia']},
+ {z:.34, px:0, py:-60, eb:'Overview', t:'Two experiments, one trick',
+  lede:'A diatom shell used as a diffraction grating, and a dried Spirulina film used as a spectral filter.',
+  specs:[['Part I','Sclafani et al. · NJP · 2013'],['Part II','Fakhim et al. · Sci Rep · 2026']],
+  note:'Scroll in on the shell, or pan right to the film on the cell.',
+  show:['pond','filament','diatom','beam','sun','film','cell','thread','lbl-pond','lbl-dia','lbl-cell']},
+ {z:.95, px:0, py:30, eb:'Part I · quantum physics', t:'A shell that already is a grating',
+  lede:'Amphipleura pellucida: a diatom whose silica shell is a periodic nanostructure, ready to use.',
+  specs:[['Sample','silica frustule, A. pellucida'],['Mount','suspended over a 5 µm hole'],['Vacuum','10⁻⁸ mbar']],
+  note:'Sclafani et al., New Journal of Physics 15, 083004 (2013)',
+  show:['diatom','beam','lbl-dia']},
+ {z:.85, px:-230, py:0, eb:'Part I · the grating', t:'The organism sets the period',
+  lede:'No etching, no deposition: the period is the growth pattern of the shell.',
+  specs:[['Pore spacing','205 nm'],['Pore width','122 nm'],['Wall','90 nm'],['Support rods','110 nm']],
+  note:'A lab-etched grating of this quality is expensive. This one grew.',
+  show:['diatom','beam','callouts']},
+ {z:.8, px:60, py:0, eb:'Part I · what goes through it', t:'Phthalocyanine, 514 amu',
+  lede:'About 940,000 electron masses, evaporated from a source at roughly 675 K.',
+  specs:[['Molecule','phthalocyanine'],['Mass','514 amu ≈ 940,000 mₑ'],['Source','≈ 675 K'],['Detector','0.57 m downstream']],
+  note:'Single molecules imaged by fluorescence.',
+  show:['diatom','beam','source']},
+ {z:.55, px:0, py:0, eb:'Part I · the physics', t:'A tiny wavelength, a long flight path',
+  lede:'The de Broglie wavelength is about 5 pm, so the diffraction angles are minute.',
+  specs:[['λ (de Broglie)','≈ 5 pm'],['Diffraction angle','≈ 2.6 × 10⁻⁵ rad'],['What it needs','transverse coherence across several pores'],['Flight path','0.57 m']],
+  note:'The pores are far larger than the wavelength. That is exactly why the angle is so small.',
+  show:['diatom','beam','source','detector','pathdim','lbl-src','lbl-det']},
+ {z:.55, px:0, py:0, eb:'Part I · the result', t:'Fringes, and what distorted them',
+  lede:'A one-dimensional Fourier projection of the interference pattern.',
+  specs:[['Pattern','1D Fourier projection fringes'],['Distortion','van der Waals attraction to silica; gravity'],['Fit','effective pores narrowed by ≈ 83 nm'],['Claim','first coherent quantum transport of a large molecule through a biological nanostructure']],
+  note:'Cheap enough for an undergraduate lab. Not a replacement for precision interferometry gratings.',
+  show:['diatom','beam','source','detector','pathdim','fan','lbl-src','lbl-det']},
+ {z:.34, px:0, py:-60, eb:'The thread', t:'Structure without a cleanroom',
+  lede:'Both experiments use a nanoscale optical structure the organism assembled itself.',
+  specs:[['Part I','proof of principle, in physics'],['Part II','proof of concept, in energy'],['Neither','needed lithography, etching or deposition']],
+  note:'This is the join between the two halves of the talk.',
+  show:['pond','filament','diatom','beam','sun','film','cell','thread','lbl-dia','lbl-cell']},
+ {z:1, px:-980, py:-420, eb:'Part II · energy', t:'A dried film as a spectral filter',
+  lede:'Spirulina platensis powder, drop-cast on glass and laid over a small solar cell.',
+  specs:[['Film','3, 5 and 8 drops'],['Pigments','chlorophyll a, phycocyanin, carotenoids'],['Band gap','2.34 eV (effective)'],['Absorption','strong below 530 nm; second band 620–680 nm']],
+  note:'Fakhim et al., Scientific Reports 16, 35129 (2026)',
+  show:['sun','film','cell','bands','lbl-cell']},
+ {z:.95, px:-980, py:-400, eb:'Part II · the measurements', t:'Two lamps, two different answers',
+  lede:'A visible lamp and an infrared lamp, each run at a fixed load.',
+  specs:[['100 W visible','8-drop film: about 5% less power at every temperature'],['250 W IR, bare cell','0.3429 W at 24 °C → 0.2401 W at 60 °C'],['Coated − bare','positive above ≈ 51 °C (3 drops), 54 °C (5), 58 °C (8)'],['At 60 °C, 3 drops','+0.00995 W, about 4.1%']],
+  note:'One operating point per temperature, no efficiency reported.',
+  show:['sun','film','cell','bands','lbl-cell']},
+ {z:.34, px:0, py:-60, eb:'Part II · what it cannot claim', t:'A proof of concept, and the authors say so',
+  lede:'The paper is careful about its own limits. So is this talk.',
+  specs:[['Not reported','efficiency, Voc, Isc, fill factor'],['Not used','AM1.5 — indoor lamps only'],['Temperature','read on the glass slide, not at the junction'],['Thickness','not measured'],['Visible-light run','8-drop film only'],['Authors','does not increase absolute output power']],
+  note:'n, k and the dielectric function are effective, sample-averaged values for the powder.',
+  veil:true, show:['pond','filament','diatom','sun','film','cell','thread']},
+ {z:.34, px:0, py:-60, eb:'The gap', t:'Proof of principle, proof of concept',
+  lede:'Part I shows a biological nanostructure doing precision physics. Part II shows one changing a spectrum.',
+  specs:[['Part I','a measurement, reproduced in a cheap lab'],['Part II','a gain at high temperature, at one operating point'],['Between them','a real distance — and that is the honest message']],
+  note:'Neither result is a device. Both are evidence that the optics are there.',
+  show:['pond','filament','diatom','sun','film','cell','thread','lbl-dia','lbl-cell']},
+ {z:.5, px:-300, py:-100, eb:'', t:'Two algae, two labs, one lesson',
+  lede:'',
+  specs:[], note:'', veil:true, statement:true, show:['pond','diatom','sun','film','cell','thread']}
+];
+const root = document.documentElement;
+const ALL = ['pond','filament','diatom','beam','source','detector','pathdim','fan','callouts',
+             'sun','film','cell','bands','thread','lbl-pond','lbl-dia','lbl-cell','lbl-src','lbl-det'];
+let i = 0;
+function el(id){ return document.getElementById(id); }
+function apply(n){
+  i = Math.max(0, Math.min(S.length - 1, n));
+  const s = S[i];
+  root.style.setProperty('--z', s.z);
+  root.style.setProperty('--px', s.px);
+  root.style.setProperty('--py', s.py);
+  root.style.setProperty('--p', (i / (S.length - 1)).toFixed(3));
+  el('panel').classList.toggle('title', !!s.title);
+  el('eb').textContent = s.eb;
+  el('eb').style.display = s.eb ? 'block' : 'none';
+  el('t').textContent = s.t;
+  el('lede').textContent = s.lede || '';
+  el('lede').style.display = s.lede ? 'block' : 'none';
+  el('note').textContent = s.note || '';
+  el('note').style.display = s.note ? 'block' : 'none';
+  const specs = el('specs');
+  specs.innerHTML = '';
+  (s.specs || []).forEach(([k, v])=>{
+    const row = document.createElement('div');
+    row.className = 'row';
+    const a = document.createElement('div'); a.className = 'k'; a.textContent = k;
+    const b = document.createElement('div'); b.className = 'v'; b.textContent = v;
+    row.appendChild(a); row.appendChild(b); specs.appendChild(row);
+  });
+  if(s.statement){
+    const st = document.createElement('div');
+    st.className = 'statement';
+    st.textContent = '“Nature already builds optics at the nanoscale. Our job is to measure it honestly and use it carefully.”';
+    specs.appendChild(st);
+  }
+  // teammates block only on the title frame
+  const team = el('team');
+  if(s.title){
+    team.innerHTML = '<div class="team">' +
+      '<span class="byline">Presented by Rawan Yasser</span>' +
+      '<span class="slot">+ teammate name</span>' +
+      '<span class="slot">+ teammate name</span></div>';
+  } else { team.innerHTML = ''; }
+  ALL.forEach(id => el(id).classList.toggle('off', !(s.show || []).includes(id)));
+  el('veil').classList.toggle('on', !!s.veil);
+  el('count').textContent = String(i + 1).padStart(2,'0') + ' / ' + String(S.length).padStart(2,'0');
+  document.querySelectorAll('#parts b').forEach(b=>{
+    b.classList.toggle('on', i >= +b.dataset.go);
+  });
+}
+apply(0);
+addEventListener('wheel', e=>{
+  if(Math.abs(e.deltaY) < 4) return;
+  apply(i + (e.deltaY > 0 ? 1 : -1));
+}, {passive:true});
+addEventListener('keydown', e=>{
+  if(e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') apply(i+1);
+  if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') apply(i-1);
+  if(e.key === 'Home') apply(0);
+  if(e.key === 'End') apply(S.length-1);
+});
+document.querySelectorAll('#parts b').forEach(b=> b.onclick = ()=> apply(+b.dataset.go));
+let drag = null;
+addEventListener('mousedown', e=>{ drag = {x:e.clientX, y:e.clientY,
+  px:parseFloat(getComputedStyle(root).getPropertyValue('--px')),
+  py:parseFloat(getComputedStyle(root).getPropertyValue('--py'))}; });
+addEventListener('mousemove', e=>{ if(!drag) return;
+  root.style.setProperty('--px', drag.px + (e.clientX-drag.x));
+  root.style.setProperty('--py', drag.py + (e.clientY-drag.y)); });
+addEventListener('mouseup', ()=> drag = null);
+const q = new URLSearchParams(location.search).get('s');
+if(q !== null) apply(parseInt(q,10));
+</script>
+</body></html>
